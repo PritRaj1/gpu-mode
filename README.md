@@ -17,7 +17,7 @@ uv sync
 
 ## Quick start
 
-Create a directory for a specific GPU MODE problem in `problems` and make a CUDA kernel called `kernel.cu`. For example, in `problems/matmul_v2/kernel.cu`:
+Create a directory for a specific GPU MODE problem in `problems` and make a CUDA kernel called `kernel.cu`. For example, in `problems/matmul_v3/kernel.cu`:
 
 ```cuda
 #include <torch/extension.h>
@@ -48,16 +48,16 @@ Commands:
   format   Format Python code with ruff and kernels with clang-format.
 ```
 
-For example, to build the python submission script for the `matmul_v2`
+For example, to build the python submission script for the `matmul_v3`
 
 ```bash
-uv run gpu-mode build matmul_v2
+uv run gpu-mode build matmul_v3
 ```
 
 Then to submit/test using GPU MODE's popcorn CLI:
 
 ```bash
-popcorn submit build/matmul_v2_submission.py
+popcorn submit build/matmul_v3_submission.py
 ```
 
 ## NVIDIA Kernel Module Permissions

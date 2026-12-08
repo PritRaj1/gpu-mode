@@ -14,7 +14,7 @@ def main():
 
 @main.command()
 @click.argument("problem")
-@click.option("--gpu", default="A100", help="Target popcorn accelerator.")
+@click.option("--gpu", default="B200", help="Target popcorn accelerator.")
 def build(problem, gpu):
     """Bundle C++ kernel with submission.py template."""
     kernel_path = Path(f"problems/{problem}/kernel.cu")
