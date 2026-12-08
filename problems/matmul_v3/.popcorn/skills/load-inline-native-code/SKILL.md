@@ -56,12 +56,13 @@ torch::Tensor my_op(torch::Tensor input, torch::Tensor output);
 """
 
 module = load_inline(
-    name='my_module',
+    name="my_module",
     cpp_sources=[CPP_SRC],
     cuda_sources=[CUDA_SRC],
-    functions=['my_op'],
+    functions=["my_op"],
     verbose=True,
 )
+
 
 def custom_kernel(data: input_t) -> output_t:
     input, output = data
@@ -72,8 +73,9 @@ def custom_kernel(data: input_t) -> output_t:
 
 ```python
 import os
-os.environ['PYTORCH_ROCM_ARCH'] = 'gfx942'
-os.environ['CXX'] = 'clang++'
+
+os.environ["PYTORCH_ROCM_ARCH"] = "gfx942"
+os.environ["CXX"] = "clang++"
 
 import torch
 from torch.utils.cpp_extension import load_inline
@@ -106,13 +108,14 @@ void my_op(torch::Tensor input, torch::Tensor output);
 """
 
 module = load_inline(
-    name='my_module',
+    name="my_module",
     cpp_sources=[CPP_SRC],
     cuda_sources=[CUDA_SRC],
-    functions=['my_op'],
+    functions=["my_op"],
     verbose=True,
     extra_cuda_cflags=["--offload-arch=gfx942", "-std=c++20"],
 )
+
 
 def custom_kernel(data: input_t) -> output_t:
     input, output = data

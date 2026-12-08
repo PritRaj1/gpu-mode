@@ -1,6 +1,7 @@
+import os
+
 import pytest
 import torch
-import os
 from torch.utils.cpp_extension import load
 
 HERE = os.path.dirname(os.path.abspath(__file__))

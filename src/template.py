@@ -1,5 +1,5 @@
-from torch.utils.cpp_extension import load_inline
 from task import input_t, output_t
+from torch.utils.cpp_extension import load_inline
 
 CUDA_SRC = __CUDA_SOURCE__
 

@@ -1,15 +1,15 @@
 import os
-import click
 import shutil
 import subprocess
 from pathlib import Path
+
+import click
 from torch.utils.cpp_extension import load_inline
 
 
 @click.group()
 def main():
     """Utils for GPU Mode challenges."""
-    pass
 
 
 @main.command()
